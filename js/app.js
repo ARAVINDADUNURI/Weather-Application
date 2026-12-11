@@ -36,14 +36,12 @@ const WEATHER_BACKGROUNDS = {
     Thunderstorm: "thunderstorm"
 };
 
-// Show Loading
 function showLoading() {
     loading.classList.remove("hidden");
     error.classList.add("hidden");
     weatherDisplay.classList.add("hidden");
 }
 
-// Show Error
 function showError(message) {
     loading.classList.add("hidden");
     weatherDisplay.classList.add("hidden");
@@ -51,14 +49,12 @@ function showError(message) {
     errorMessage.textContent = message;
 }
 
-// Show Weather
 function showWeather() {
     loading.classList.add("hidden");
     error.classList.add("hidden");
     weatherDisplay.classList.remove("hidden");
 }
 
-// Fetch Weather By Coordinates
 async function fetchWeatherByCoords(lat, lon) {
     const url = `${API_BASE_URL}?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`;
 
@@ -71,7 +67,6 @@ async function fetchWeatherByCoords(lat, lon) {
     return await response.json();
 }
 
-// Fetch Weather By City
 async function fetchWeatherByCity(city) {
     const url = `${API_BASE_URL}?q=${encodeURIComponent(city)}&units=metric&appid=${API_KEY}`;
 
@@ -84,7 +79,6 @@ async function fetchWeatherByCity(city) {
     return await response.json();
 }
 
-// Get Current Location Weather
 async function getCurrentLocationWeather() {
     showLoading();
 
@@ -121,7 +115,6 @@ async function getCurrentLocationWeather() {
     }
 }
 
-// Search Weather
 async function searchWeather() {
     const city = searchInput.value.trim();
 
@@ -146,7 +139,6 @@ async function searchWeather() {
     }
 }
 
-// Format Time
 function formatTime(timestamp, timezone) {
     const date = new Date((timestamp + timezone) * 1000);
 
@@ -156,7 +148,6 @@ function formatTime(timestamp, timezone) {
     return `${hours}:${minutes}`;
 }
 
-// Get Current Date And Time
 function getCurrentDateTime() {
     const now = new Date();
 
@@ -172,7 +163,6 @@ function getCurrentDateTime() {
     return now.toLocaleDateString("en-US", options);
 }
 
-// Display Weather
 function displayWeather(data) {
 
     document.getElementById("city-name").textContent =
@@ -194,7 +184,6 @@ function displayWeather(data) {
     document.getElementById("weather-description").textContent =
         data.weather[0].description;
 
-    // Update Weather Details
     document.getElementById("feels-like").textContent =
         `${Math.round(data.main.feels_like)}°C`;
 
@@ -213,21 +202,18 @@ function displayWeather(data) {
     document.getElementById("cloudiness").textContent =
         `${data.clouds.all}%`;
 
-    // Update Sun Times
     document.getElementById("sunrise").textContent =
         formatTime(data.sys.sunrise, data.timezone);
 
     document.getElementById("sunset").textContent =
         formatTime(data.sys.sunset, data.timezone);
 
-    // Update Background
     updateBackground(weatherCondition);
 
-    // Show Weather Display
     showWeather();
 }
 
-// Update Background
+
 function updateBackground(condition) {
     document.body.className = "";
 
@@ -236,7 +222,6 @@ function updateBackground(condition) {
     document.body.classList.add(bgClass);
 }
 
-// Event Listeners
 searchBtn.addEventListener("click", searchWeather);
 
 searchInput.addEventListener("keypress", (e) => {
@@ -247,7 +232,6 @@ searchInput.addEventListener("keypress", (e) => {
 
 locationBtn.addEventListener("click", getCurrentLocationWeather);
 
-// Initialize App
 window.addEventListener("load", () => {
     getCurrentLocationWeather();
 });
